@@ -1,0 +1,12 @@
+{
+  "name": "swarm-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A dependency-free interactive sample of capability-routed multi-agent coordination.",
+  "scripts": {
+    "check": "node --check app.js && node --check scripts/replay.mjs && node scripts/validate.mjs",
+    "replay": "node scripts/replay.mjs"
+  },
+  "license": "MIT"
+}

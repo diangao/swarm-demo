@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "run": {
+    "id": "demo_run_001",
+    "goal": "Turn a rough product idea into a launch-ready one-page demo.",
+    "status": "complete",
+    "started_at": "2026-01-15T09:00:00Z",
+    "completed_at": "2026-01-15T09:00:18Z"
+  },
+  "tasks": [
+    {
+      "id": "task_01",
+      "title": "Frame the launch goal",
+      "phase": 1,
+      "required_capability": "decompose",
+      "owner": "atlas",
+      "depends_on": [],
+      "output": "Five-task launch plan with explicit acceptance checks"
+    },
+    {
+      "id": "task_02",
+      "title": "Find the sharpest product story",
+      "phase": 1,
+      "required_capability": "research",
+      "owner": "scout",
+      "depends_on": ["task_01"],
+      "output": "Three evidence-backed messaging angles"
+    },
+    {
+      "id": "task_03",
+      "title": "Build the interactive page",
+      "phase": 2,
+      "required_capability": "implement",
+      "owner": "forge",
+      "depends_on": ["task_02"],
+      "output": "Responsive, dependency-free demo"
+    },
+    {
+      "id": "task_04",
+      "title": "Challenge the result",
+      "phase": 3,
+      "required_capability": "test",
+      "owner": "sentinel",
+      "depends_on": ["task_03"],
+      "output": "Independent pass/fail report"
+    },
+    {
+      "id": "task_05",
+      "title": "Package the launch receipt",
+      "phase": 4,
+      "required_capability": "receipt",
+      "owner": "relay",
+      "depends_on": ["task_04"],
+      "output": "One traceable handoff with artifacts and checks"
+    }
+  ],
+  "events": [
+    {
+      "at_ms": 0,
+      "type": "root_created",
+      "detail": "A human posts one outcome, not a prewritten checklist."
+    },
+    {
+      "at_ms": 700,
+      "type": "task_claimed",
+      "agent_id": "atlas",
+      "task_id": "task_01",
+      "detail": "Atlas claims the orchestration task."
+    },
+    {
+      "at_ms": 1400,
+      "type": "task_completed",
+      "agent_id": "atlas",
+      "task_id": "task_01",
+      "detail": "Atlas commits a typed five-task plan."
+    },
+    {
+      "at_ms": 2100,
+      "type": "capability_notice",
+      "task_id": "task_02",
+      "detail": "Research capability requested; only metadata is broadcast."
+    },
+    {
+      "at_ms": 2800,
+      "type": "task_claimed",
+      "agent_id": "scout",
+      "task_id": "task_02",
+      "detail": "Scout atomically wins the research task."
+    },
+    {
+      "at_ms": 3500,
+      "type": "task_completed",
+      "agent_id": "scout",
+      "task_id": "task_02",
+      "detail": "Scout returns three concise positioning angles."
+    },
+    {
+      "at_ms": 4200,
+      "type": "phase_unlocked",
+      "detail": "Phase 2 opens after the research dependency is complete."
+    },
+    {
+      "at_ms": 4900,
+      "type": "capability_notice",
+      "task_id": "task_03",
+      "detail": "Implementation capability requested."
+    },
+    {
+      "at_ms": 5600,
+      "type": "task_claimed",
+      "agent_id": "forge",
+      "task_id": "task_03",
+      "detail": "Forge wins the atomic claim."
+    },
+    {
+      "at_ms": 5650,
+      "type": "claim_conflict_stop",
+      "agent_id": "atlas",
+      "task_id": "task_03",
+      "detail": "Atlas sees the winner and stops before doing duplicate work."
+    },
+    {
+      "at_ms": 7200,
+      "type": "task_completed",
+      "agent_id": "forge",
+      "task_id": "task_03",
+      "detail": "Forge commits the responsive demo artifact."
+    },
+    {
+      "at_ms": 7900,
+      "type": "task_claimed",
+      "agent_id": "sentinel",
+      "task_id": "task_04",
+      "detail": "Sentinel claims verification from a fresh read."
+    },
+    {
+      "at_ms": 9400,
+      "type": "task_completed",
+      "agent_id": "sentinel",
+      "task_id": "task_04",
+      "detail": "Sentinel passes behavior, accessibility, and privacy checks."
+    },
+    {
+      "at_ms": 10100,
+      "type": "task_claimed",
+      "agent_id": "relay",
+      "task_id": "task_05",
+      "detail": "Relay claims the final receipt task."
+    },
+    {
+      "at_ms": 11200,
+      "type": "task_completed",
+      "agent_id": "relay",
+      "task_id": "task_05",
+      "detail": "Relay publishes one compact handoff with exact checks."
+    },
+    {
+      "at_ms": 11900,
+      "type": "run_completed",
+      "detail": "The root closes after every dependency and receipt is satisfied."
+    }
+  ],
+  "receipt": {
+    "result": "Launch-ready one-page demo",
+    "agents_available": 5,
+    "tasks_created": 5,
+    "tasks_completed": 5,
+    "duplicate_executions": 0,
+    "claim_conflict_stops": 1,
+    "verification": "pass",
+    "duration_ms": 11900
+  }
+}

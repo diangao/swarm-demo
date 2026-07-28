@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A tiny interactive demo of Swarm: one goal becomes a coordinated multi-agent run."
+    />
+    <title>Swarm — one goal, coordinated agents</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="hero">
+        <a class="wordmark" href="#" aria-label="Swarm demo home">
+          <span class="mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span>SWARM</span>
+        </a>
+        <p class="eyebrow">A tiny orchestration demo</p>
+        <h1>One goal.<br /><em>The right agents move.</em></h1>
+        <p class="lede">
+          Swarm turns an outcome into a live task graph, routes work by capability,
+          prevents duplicate execution, and closes with a verifiable receipt.
+        </p>
+      </header>
+
+      <section class="goal-card" aria-labelledby="goal-heading">
+        <div>
+          <span class="section-label">01 / Human goal</span>
+          <h2 id="goal-heading">Turn a rough product idea into a launch-ready one-page demo.</h2>
+        </div>
+        <div class="controls" aria-label="Replay controls">
+          <button class="primary" id="replay-button" type="button">
+            <span aria-hidden="true">▶</span> Run the swarm
+          </button>
+          <button class="secondary" id="reset-button" type="button">Reset</button>
+          <label>
+            Speed
+            <select id="speed-select">
+              <option value="1">1×</option>
+              <option value="1.75" selected>1.75×</option>
+              <option value="3">3×</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="agents-section" aria-labelledby="agents-heading">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">02 / Capability map</span>
+            <h2 id="agents-heading">Five agents, different strengths</h2>
+          </div>
+          <p>Agents see task metadata first. Only the winner reads the full task and executes.</p>
+        </div>
+        <div class="agent-grid" id="agent-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="run-grid" aria-label="Demo run">
+        <div class="task-panel">
+          <div class="panel-title">
+            <div>
+              <span class="section-label">03 / Emergent task graph</span>
+              <h2>Work forms as the goal unfolds</h2>
+            </div>
+            <span class="status-pill" id="run-status">Ready</span>
+          </div>
+          <ol class="task-list" id="task-list"></ol>
+        </div>
+
+        <div class="trace-panel">
+          <div class="panel-title">
+            <div>
+              <span class="section-label">04 / Live trace</span>
+              <h2>Every decision leaves a receipt</h2>
+            </div>
+            <span class="pulse-dot" id="pulse-dot" aria-hidden="true"></span>
+          </div>
+          <div class="trace" id="trace" aria-live="polite">
+            <p class="trace-empty">Press “Run the swarm” to replay the sample run.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="receipt" id="receipt" aria-labelledby="receipt-heading">
+        <div>
+          <span class="section-label">05 / Result</span>
+          <h2 id="receipt-heading">A compact, inspectable finish</h2>
+        </div>
+        <dl id="receipt-metrics"></dl>
+      </section>
+
+      <footer>
+        <p>Built as a public-safe, dependency-free sample. All identities and events are fictional.</p>
+        <a href="https://github.com/diangao/swarm-demo">View the repository ↗</a>
+      </footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

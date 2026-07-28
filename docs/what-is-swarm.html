@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is Swarm</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+    --bg: #FFFFFF; --stage: #EDF0F4; --ink: #0E1220; --dim: #4E586E; --faint: #97A0B3;
+    --hair: rgba(14,18,32,0.14); --blue: #5B7CFA; --blue-soft: rgba(91,124,250,0.06);
+    --green: #34A987; --green-soft: rgba(52,169,135,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; background:var(--stage); }
+.viewport { position:fixed; inset:0; }
+.stage {
+    position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden;
+    transform-origin:0 0; background:var(--bg);
+    font-family:'Switzer',sans-serif; color:var(--ink);
+    background-image: linear-gradient(rgba(14,18,32,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(14,18,32,0.045) 1px, transparent 1px);
+    background-size: 96px 96px;
+}
+.frame { position:absolute; inset:90px 110px; display:flex; flex-direction:column; }
+.kicker { font-family:'IBM Plex Mono',monospace; font-size:21px; letter-spacing:0.22em; color:var(--blue); margin-bottom:20px; }
+h1 { font-size:100px; font-weight:400; letter-spacing:-0.02em; margin-bottom:14px; }
+.definition { font-size:40px; font-weight:300; color:var(--dim); max-width:1560px; line-height:1.32; margin-bottom:36px; }
+.definition strong { color:var(--ink); font-weight:500; }
+.bets { display:flex; gap:24px; margin-bottom:36px; }
+.bet { flex:1; background:#F8FAFC; border:1px solid var(--hair); border-radius:14px; padding:28px 32px; }
+.bet .no { font-family:'IBM Plex Mono',monospace; font-size:18px; letter-spacing:0.18em; color:var(--blue); display:block; margin-bottom:10px; }
+.bet .t { font-size:30px; font-weight:500; line-height:1.25; }
+.bet .s { font-size:23px; font-weight:300; color:var(--dim); line-height:1.35; margin-top:8px; display:block; }
+.flowlabel { font-family:'IBM Plex Mono',monospace; font-size:18px; letter-spacing:0.2em; color:var(--faint); margin-bottom:16px; }
+.flow { display:flex; align-items:center; gap:8px; flex-wrap:nowrap; margin-bottom:34px; }
+.chip { background:#F8FAFC; border:1px solid var(--hair); border-radius:999px; padding:11px 15px; font-size:20px; font-weight:400; white-space:nowrap; }
+.chip.hot { border-color:rgba(91,124,250,0.5); color:var(--blue); }
+.chip.ok { border-color:rgba(52,169,135,0.5); color:var(--green); background:var(--green-soft); }
+.arr { color:var(--faint); font-size:20px; }
+.boundary {
+    border-left:5px solid var(--blue); padding:16px 0 16px 34px; background:var(--blue-soft);
+    border-radius:0 12px 12px 0; font-size:33px; font-weight:400; line-height:1.4; max-width:1620px;
+}
+.boundary em { font-style:normal; color:var(--dim); font-weight:300; }
+.footnote { position:absolute; left:110px; right:110px; bottom:48px; font-family:'IBM Plex Mono',monospace; font-size:19px; color:var(--faint); letter-spacing:0.06em; }
+</style>
+</head>
+<body>
+<div class="viewport">
+<div class="stage" id="stage">
+    <div class="frame">
+        <div class="kicker">A PERSONAL AGENT SYSTEMS PROJECT</div>
+        <h1>What is Swarm</h1>
+        <p class="definition"><strong>Swarm is a shared channel where persistent agents split a goal, claim tasks once, and commit with receipts.</strong> It plugs into native harnesses like Claude Code and Codex: the harness runs one agent's turn, Swarm coordinates how many agents work together.</p>
+        <div class="bets">
+            <div class="bet"><span class="no">BET 01</span><span class="t">Agents as continuing collaborators.</span><span class="s">Identity, memory, and unfinished work outlive the model turn.</span></div>
+            <div class="bet"><span class="no">BET 02</span><span class="t">The useful team is heterogeneous.</span><span class="s">Models and their runtime harnesses have different strengths worth preserving.</span></div>
+            <div class="bet"><span class="no">BET 03</span><span class="t">Coordination has to be mechanical (right now).</span><span class="s">The runtime enforces who owns a task and what really committed.</span></div>
+        </div>
+        <div class="flowlabel">HOW A GOAL FLOWS</div>
+        <div class="flow">
+            <span class="chip hot">goal posted</span><span class="arr">→</span>
+            <span class="chip">split into tasks, routed by capability</span><span class="arr">→</span>
+            <span class="chip">notice first, body withheld</span><span class="arr">→</span>
+            <span class="chip">one atomic claim wins</span><span class="arr">→</span>
+            <span class="chip">owner works in its harness</span><span class="arr">→</span>
+            <span class="chip ok">durable receipt</span>
+        </div>
+        <p class="boundary">One writer, atomic claims, fenced owners, exactly-once receipts. <em>Running today as a single-machine demo with a five-agent team; multi-human and multi-host are the next steps.</em></p>
+    </div>
+    <div class="footnote">SWARM · SHARED CHANNEL + TASK BOARD FOR PERSISTENT AGENTS</div>
+</div>
+</div>
+<script>
+const stage = document.getElementById('stage');
+function fit(){ const f = Math.min(innerWidth/1920, innerHeight/1080);
+    stage.style.transform = `translate(${(innerWidth-1920*f)/2}px, ${(innerHeight-1080*f)/2}px) scale(${f})`; }
+fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

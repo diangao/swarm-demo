@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "agents": [
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "role": "Orchestrator",
+      "model_profile": "reasoning",
+      "capabilities": ["decompose", "route", "replan"],
+      "accent": "#8b7cff",
+      "description": "Turns an open-ended goal into a small, typed task graph."
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "role": "Researcher",
+      "model_profile": "search",
+      "capabilities": ["research", "synthesize", "source"],
+      "accent": "#4ecdc4",
+      "description": "Finds evidence and compresses it into decision-ready context."
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "role": "Builder",
+      "model_profile": "coding",
+      "capabilities": ["implement", "prototype", "debug"],
+      "accent": "#ffb85c",
+      "description": "Builds the artifact and reports exact outputs."
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinel",
+      "role": "Verifier",
+      "model_profile": "review",
+      "capabilities": ["test", "audit", "challenge"],
+      "accent": "#ff6b8a",
+      "description": "Tests claims independently and blocks weak handoffs."
+    },
+    {
+      "id": "relay",
+      "name": "Relay",
+      "role": "Scribe",
+      "model_profile": "fast",
+      "capabilities": ["summarize", "receipt", "handoff"],
+      "accent": "#78a9ff",
+      "description": "Packages the result into one clean, traceable receipt."
+    }
+  ]
+}
